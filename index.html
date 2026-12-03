@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EC">
+<meta name="robots" content="noindex, nofollow">
+<title>토실이 이야기 소스 모음</title>
+<meta name="description" content="토실이 이야기의 소스가 될 글들을 D-day 10일 단위로 모아둔 곳. 출산 예정일 2027년 4월 12일.">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23DFF0E8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%F0%9F%90%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261204a">
+</head>
+<body>
+<div class="app" id="top">
+
+  <!-- ───────── 상단 이동 버튼 (기존 페이지와 같은 자리) ───────── -->
+  <div class="navrow">
+    <a class="backbtn" href="https://gangdo98.github.io/daily/" aria-label="일상생활 페이지로 돌아가기">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <span>일상생활</span>
+    </a>
+    <a class="homebtn" href="https://gangdo98.github.io/" aria-label="메인 포털로 돌아가기">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3.2 3 10.6h2.4V20h5.1v-5.4h3V20h5.1v-9.4H21L12 3.2Z"/></svg>
+      <span>메인</span>
+    </a>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__logo">토실이 이야기 소스 모음</span>
+      <span class="topbar__dday" id="topDday">D-129</span>
+    </div>
+  </header>
+
+  <section class="intro">
+    <img class="intro__avatar" src="https://gangdo98.github.io/assets/tosili/poses-muse/001.png" alt="토실이" width="76" height="76" loading="lazy">
+    <h1 class="intro__title">토실이 이야기의 재료들</h1>
+    <p class="intro__desc">블로그·인스타·마마톡에서 모은 글들이에요. 토실이 이야기 만화의 소스가 될 만한 장면들을 D-day 10일 단위로 나눠뒀어요. 마음에 드는 소스는 체크해서 <b>사용</b> 표시를 해두면 돼요.</p>
+    <p class="intro__meta"><span id="statTotal">0</span>개의 소스 · <span id="statUsed">0</span>개 사용 중</p>
+  </section>
+
+  <nav class="cats" id="cats" aria-label="D-day 구간 카테고리"></nav>
+
+  <main>
+    <div id="sourceList" class="source-list"></div>
+    <p class="list__end" id="listEnd">— 이 구간의 소스는 여기까지예요 —</p>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__note">토실이 이야기 소스 모음 · 출산 예정일 2027.04.12 · 출처는 각 글의 원문을 따라가세요</p>
+    <p class="footer__links">
+      <a href="https://gangdo98.github.io/daily/">일상생활</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://gangdo98.github.io/tosil-dailystory_muse/">토실 다이어리</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://gangdo98.github.io/playroom/">놀이방</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://gangdo98.github.io/">메인</a>
+    </p>
+  </footer>
+</div>
+
+<!-- ───────── 하단 플로팅 버튼 (홈 · 위로) ───────── -->
+<a class="fab fab--top" id="fabTop" href="#top" aria-label="맨 위로">
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</a>
+<a class="fab fab--home" href="https://gangdo98.github.io/" aria-label="메인 포털로">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 10.5 12 3.4l8.4 7.1"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.9 20v-5.4h4.2V20"/></svg>
+</a>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js?v=20261204a"></script>
+</body>
+</html>
