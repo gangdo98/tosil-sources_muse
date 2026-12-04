@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261204a">
+<link rel="stylesheet" href="styles.css?v=20261204b">
 </head>
 <body>
 <div class="app" id="top">
@@ -40,7 +40,7 @@
   <section class="intro">
     <img class="intro__avatar" src="https://gangdo98.github.io/assets/tosili/poses-muse/001.png" alt="토실이" width="76" height="76" loading="lazy">
     <h1 class="intro__title">토실이 이야기의 재료들</h1>
-    <p class="intro__desc">블로그·인스타·마마톡에서 모은 글들이에요. 토실이 이야기 만화의 소스가 될 만한 장면들을 D-day 10일 단위로 나눠뒀어요. 마음에 드는 소스는 체크해서 <b>사용</b> 표시를 해두면 돼요.</p>
+    <p class="intro__desc">블로그·인스타·마마톡에서 모은 글들이에요. 토실이 이야기 만화의 재료가 될 장면들을 D-day 10일 단위로 나눠뒀어요. 카드마다 <b>🎬 만화 콘티</b>를 누르면 4컷 구성과 말풍선 대사가 뜨고, 마음에 드는 소스는 체크해서 <b>사용</b> 표시를 해두면 돼요.</p>
     <p class="intro__meta"><span id="statTotal">0</span>개의 소스 · <span id="statUsed">0</span>개 사용 중</p>
   </section>
 
@@ -74,6 +74,32 @@
 </a>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=20261204a"></script>
+
+<!-- ───────── 만화 콘티 팝업 ───────── -->
+<div class="modal" id="comicModal" role="dialog" aria-modal="true" aria-labelledby="comicTitle" hidden>
+  <div class="modal__backdrop" data-close="1"></div>
+  <div class="modal__sheet">
+    <div class="modal__head">
+      <div class="modal__headtext">
+        <p class="modal__kicker">🎬 만화 콘티 · <span id="comicMeta"></span></p>
+        <h2 class="modal__title" id="comicTitle"></h2>
+      </div>
+      <button type="button" class="modal__close" id="comicClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal__body">
+      <p class="modal__situation" id="comicSituation"></p>
+      <h3 class="modal__label">장면 구성</h3>
+      <ol class="modal__cuts" id="comicCuts"></ol>
+      <h3 class="modal__label">말풍선 대사</h3>
+      <ul class="modal__lines" id="comicLines"></ul>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="copy-btn" id="comicCopy">📋 콘티 복사</button>
+      <button type="button" class="copy-btn copy-btn--ghost" id="comicCloseBottom">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=20261204b"></script>
 </body>
 </html>

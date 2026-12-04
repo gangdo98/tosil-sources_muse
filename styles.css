@@ -146,3 +146,73 @@ a{color:var(--mint-deep);text-decoration:none}
   html{scroll-behavior:auto}
   .fab,.toast{transition:none}
 }
+
+/* ───────── 긴 글 본문 (문단 유지) ───────── */
+.source__content{white-space:pre-line;line-height:1.72;font-size:14.5px;color:var(--ink-soft)}
+.source__content.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+.more-btn{display:block;margin:8px 0 0;padding:0;border:0;background:none;
+  font:inherit;font-size:12.5px;font-weight:700;color:var(--mint-deep);cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.more-btn:hover{text-decoration:underline;text-underline-offset:2px}
+
+/* 카드 하단 — 원문 링크 · 콘티 버튼 · 사용 체크 */
+.source__tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;justify-content:flex-end}
+.comic-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  font:inherit;font-size:12.5px;font-weight:700;line-height:1;
+  padding:8px 12px;border-radius:999px;cursor:pointer;
+  color:var(--mint-deep);background:var(--mint-soft);border:1px solid rgba(47,127,104,.24);
+  -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  transition:background .16s,border-color .16s,transform .16s}
+.comic-btn:hover{background:#DCEFE7;border-color:rgba(47,127,104,.4)}
+.comic-btn:active{transform:scale(.97)}
+
+/* ───────── 만화 콘티 팝업 (모바일 바텀시트) ───────── */
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.modal__backdrop{position:absolute;inset:0;background:rgba(44,42,36,.46);
+  opacity:0;transition:opacity .22s}
+.modal__sheet{
+  position:relative;width:100%;max-width:640px;max-height:88dvh;display:flex;flex-direction:column;
+  background:var(--paper);border-radius:22px 22px 0 0;
+  border:1px solid var(--line);border-bottom:0;
+  box-shadow:0 -8px 40px -12px rgba(44,42,36,.4);
+  transform:translateY(18px);opacity:0;transition:transform .24s,opacity .24s;
+  padding-bottom:env(safe-area-inset-bottom)}
+.modal.is-open .modal__backdrop{opacity:1}
+.modal.is-open .modal__sheet{transform:none;opacity:1}
+.modal__head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;
+  padding:16px 18px 10px;border-bottom:1px solid var(--line-soft)}
+.modal__headtext{min-width:0}
+.modal__kicker{font-size:11.5px;font-weight:700;color:var(--mint);letter-spacing:-.01em}
+.modal__title{font-size:19px;line-height:1.4;margin-top:4px;letter-spacing:-.02em;word-break:keep-all}
+.modal__close{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--ink-soft);font-size:14px;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.modal__close:hover{background:var(--line-soft)}
+.modal__body{padding:14px 18px 6px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:6px}
+.modal__situation{font-size:14px;color:var(--ink-soft);background:var(--mint-soft);
+  border-radius:12px;padding:10px 12px;word-break:keep-all;line-height:1.6}
+.modal__label{font-size:12px;font-weight:700;color:var(--muted);margin-top:12px;letter-spacing:.02em}
+.modal__cuts{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.modal__cuts li{position:relative;font-size:14px;line-height:1.65;color:var(--ink-soft);
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 34px;
+  word-break:keep-all}
+.modal__cuts li::before{content:"";position:absolute;left:12px;top:14px;width:9px;height:9px;
+  border-radius:3px;background:var(--mint-light)}
+.modal__lines{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.modal__lines li{font-size:13.5px;line-height:1.6;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;
+  padding:8px 12px;word-break:keep-all}
+.modal__foot{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line-soft)}
+.copy-btn{flex:1;font:inherit;font-size:14px;font-weight:700;padding:12px 14px;border-radius:14px;
+  border:1px solid transparent;background:var(--mint);color:#fff;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.copy-btn:active{transform:scale(.99)}
+.copy-btn--ghost{flex:0 0 92px;background:#fff;color:var(--mint-deep);border-color:rgba(47,127,104,.28)}
+@media (min-width:600px){
+  .modal{align-items:center}
+  .modal__sheet{border-radius:22px;max-height:82dvh;border-bottom:1px solid var(--line)}
+}
