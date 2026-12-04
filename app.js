@@ -173,16 +173,48 @@ function updateUsedStat(){
 var modalEl = document.getElementById("comicModal");
 var modalLastFocus = null;
 var modalHideTimer = null;
+/* 콘티 컷을 4컷씩 한 장으로 묶는다 (12컷이면 3장) */
+function cutPages(cuts){
+  var pages = [];
+  for (var i = 0; i < cuts.length; i += 4) pages.push(cuts.slice(i, i + 4));
+  return pages;
+}
+function pageLabel(pi, len){
+  var start = pi * 4 + 1, end = pi * 4 + len;
+  return (pi + 1) + "장 · " + start + "~" + end + "컷";
+}
+function renderCutPages(cuts){
+  cuts = cuts || [];
+  var multi = cuts.length > 4;
+  return cutPages(cuts).map(function(page, pi){
+    return '<section class="cutpage">' +
+      (multi ? '<p class="cutpage__label">' + esc(pageLabel(pi, page.length)) + '</p>' : '') +
+      '<ol class="modal__cuts">' +
+        page.map(function(c){ return "<li>" + esc(c) + "</li>"; }).join("") +
+      '</ol>' +
+    '</section>';
+  }).join("");
+}
 function comicAsText(s){
   var cs = s.comicSummary || {};
+  var cuts = cs.cuts || [];
   var out = [];
   out.push("[토실이 이야기 콘티] " + s.title);
-  out.push((s.date && s.date !== "날짜 미상" ? fmtDate(s.date) + " · " : "") + s.source);
+  out.push((s.date && s.date !== "날짜 미상" ? fmtDate(s.date) + " · " : "") + s.source +
+    (cuts.length > 4 ? " · " + cuts.length + "컷 " + cutPages(cuts).length + "장" : ""));
   out.push("");
   if (cs.situation) out.push("상황: " + cs.situation);
   out.push("");
-  (cs.cuts || []).forEach(function(c){ out.push(c); });
-  out.push("");
+  if (cuts.length > 4){
+    cutPages(cuts).forEach(function(page, pi){
+      out.push("[" + pageLabel(pi, page.length) + "]");
+      page.forEach(function(c){ out.push(c); });
+      out.push("");
+    });
+  } else {
+    cuts.forEach(function(c){ out.push(c); });
+    out.push("");
+  }
   out.push("말풍선 대사");
   (cs.lines || []).forEach(function(l){ out.push("- " + l); });
   return out.join("\n");
@@ -191,11 +223,13 @@ function openComic(s){
   if (!modalEl) return;
   var cs = s.comicSummary || {};
   document.getElementById("comicTitle").textContent = s.title;
-  document.getElementById("comicMeta").textContent = (s.date && s.date !== "날짜 미상" ? fmtDate(s.date) + " · " : "") + s.source;
+  var cutsAll = cs.cuts || [];
+  document.getElementById("comicMeta").textContent = (s.date && s.date !== "날짜 미상" ? fmtDate(s.date) + " · " : "") + s.source +
+    (cutsAll.length > 4 ? " · " + cutsAll.length + "컷 " + cutPages(cutsAll).length + "장" : "");
   var sitEl = document.getElementById("comicSituation");
   sitEl.textContent = cs.situation || "";
   sitEl.hidden = !cs.situation;
-  document.getElementById("comicCuts").innerHTML = (cs.cuts || []).map(function(c){ return "<li>" + esc(c) + "</li>"; }).join("");
+  document.getElementById("comicCuts").innerHTML = renderCutPages(cs.cuts);
   document.getElementById("comicLines").innerHTML = (cs.lines || []).map(function(l){ return "<li>" + esc(l) + "</li>"; }).join("");
   modalEl.setAttribute("data-copy", comicAsText(s));
   modalLastFocus = document.activeElement;
